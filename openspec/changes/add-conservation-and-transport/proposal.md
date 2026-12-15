@@ -27,3 +27,4 @@ Protecting artworks before departure, during transit, at the borrowing gallery, 
 
 - Links to loans in `loan-requests`, valuations in `loan-insurance`, and artwork status in `artwork-catalog`.
 - Used directly by the conservator, registrar staff, and curators (viewing condition reports); indirectly affects borrowers, shipping companies, and couriers.
+- Open item from Session 1 to confirm in Session 2: exact allowable temperature and humidity ranges for borrowing galleries, and whether courier accompaniment applies to every shipment or only crated shipments.

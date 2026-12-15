@@ -13,6 +13,11 @@ The system SHALL allow the conservator to record a condition report before an ar
 - **WHEN** the conservator creates and submits a pre-departure condition report for an approved loan
 - **THEN** the system stores the timestamped report linked to the loan and artwork and enables curator read access
 
+#### Scenario: Block dispatch without a pre-departure condition report
+- **GIVEN** an approved loan has no recorded pre-departure condition report
+- **WHEN** a registrar attempts to mark the artwork as dispatched
+- **THEN** the system rejects dispatch and indicates that the conservator's pre-departure condition report is required
+
 #### Scenario: Compare returning artwork against pre-departure report
 - **GIVEN** an artwork with a stored pre-departure condition report has returned from a loan
 - **WHEN** the conservator records the return condition inspection
@@ -58,6 +63,11 @@ The system SHALL require custom crates with climate control exclusively for artw
 - **WHEN** a loaned artwork has an insured value strictly greater than €200,000
 - **THEN** the system marks custom climate-controlled crating as mandatory before dispatch
 
+#### Scenario: Block dispatch of high-value artwork without climate-controlled crating
+- **GIVEN** a loaned artwork has an insured value strictly greater than €200,000 and custom climate-controlled crating is not confirmed
+- **WHEN** a registrar attempts to mark the artwork as dispatched
+- **THEN** the system blocks dispatch and states that a custom climate-controlled crate is required
+
 #### Scenario: Standard crating permitted at or below 200,000 euros
 - **WHEN** a loaned artwork has an insured value of €200,000 or less
 - **THEN** the system does not require a custom climate-controlled crate
@@ -68,3 +78,8 @@ The system SHALL require assigning a museum courier to accompany crates during a
 #### Scenario: Assign a courier to a loan shipment
 - **WHEN** a registrar assigns an available museum courier to a loan shipment
 - **THEN** the system records the courier on the transport plan and marks courier assignment as complete
+
+#### Scenario: Block dispatch without an assigned courier
+- **GIVEN** a loan shipment has no assigned courier
+- **WHEN** a registrar attempts to mark the shipment as dispatched
+- **THEN** the system blocks dispatch and indicates that a courier must be assigned
