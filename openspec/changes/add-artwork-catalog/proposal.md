@@ -26,3 +26,5 @@ The registrar's office currently manages artwork loan information with paper fil
 - Establishes the foundational artwork data domain used by all subsequent loan management capabilities.
 - Integrates with the existing museum collections catalogue and office barcode scanner and printer.
 - Affects registrar staff, curators, the conservator, and museum visitors indirectly through display availability tracking.
+- Out of scope for this change: loan requests, approvals, insurance, conservation reports, and user permissions (specified in dedicated capabilities).
+- Target delivery: before next March while the museum's loan programme is closed.
