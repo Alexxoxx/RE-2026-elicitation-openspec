@@ -23,3 +23,4 @@ Lending artworks outside the museum's region is governed by regional heritage la
 
 - Gates loan dispatch in `loan-requests` and `conservation-and-transport` when the borrowing institution is outside the region.
 - Applies data protection safeguards across borrower contact records linked to `loan-requests` and `access-control`.
+- Open items from Session 1 to confirm in Session 2: whether extending an out-of-region loan requires a renewed heritage authorisation, and the museum's retention period for borrowers' personal data.

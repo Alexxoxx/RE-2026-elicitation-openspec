@@ -16,8 +16,13 @@ The system SHALL detect whether a borrowing museum is located outside the lendin
 
 #### Scenario: Permit out-of-region dispatch with recorded heritage authorisation
 - **GIVEN** an approved loan is destined for a borrowing museum outside the region
-- **WHEN** a registrar records a valid regional heritage authorisation reference and document before departure
+- **WHEN** a registrar records a valid regional heritage authorisation reference and document covering the loan period before departure
 - **THEN** the system marks the heritage compliance check as satisfied and allows dispatch to proceed
+
+#### Scenario: Reject expired regional heritage authorisation
+- **GIVEN** an approved out-of-region loan has a recorded heritage authorisation whose expiry date precedes the scheduled return date
+- **WHEN** a registrar attempts to mark the artwork as dispatched
+- **THEN** the system blocks dispatch and states that the heritage authorisation does not cover the full loan period
 
 #### Scenario: In-region loan does not require out-of-region heritage authorisation
 - **WHEN** a loan is destined for a borrowing museum inside the same region
@@ -33,3 +38,8 @@ The system SHALL protect borrowers' personal contact and identity data from unau
 #### Scenario: Redact borrower personal data from public or visitor-facing views
 - **WHEN** loan availability information is published to the collections catalogue or external summaries
 - **THEN** the system omits all personal contact names, emails, phone numbers, and personal identifiers of borrower representatives
+
+#### Scenario: Anonymize personal data while preserving institutional loan history
+- **GIVEN** a completed loan's borrower representative requests erasure of personal data
+- **WHEN** an authorized staff member executes personal data anonymization on that contact record
+- **THEN** the system removes personal identifiers while keeping the artwork's institutional loan history intact
