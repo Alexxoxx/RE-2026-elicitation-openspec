@@ -13,9 +13,9 @@ The system SHALL record incoming loan requests with the borrowing museum, artwor
 - **WHEN** a registrar records a loan request submitted 90 or more days before the exhibition opening date
 - **THEN** the system stores the request in pending-review status and records the submission timestamp
 
-#### Scenario: Flag late loan request
-- **WHEN** a registrar records a loan request submitted fewer than 90 days before the exhibition opening date
-- **THEN** the system rejects or flags the request as violating the minimum advance notice rule
+#### Scenario: Reject late loan request
+- **WHEN** a registrar attempts to submit a loan request fewer than 90 days before the exhibition opening date
+- **THEN** the system rejects the request and displays an error stating that requests must arrive at least 90 days before the exhibition opening date
 
 ### Requirement: Loan request review and approval
 The system SHALL track a 60-day review period for each loan request and SHALL record the approval or rejection decision made by an authorized approver.
@@ -29,6 +29,11 @@ The system SHALL track a 60-day review period for each loan request and SHALL re
 - **GIVEN** a loan request is in pending-review status
 - **WHEN** an authorized approver records a rejection decision with a reason
 - **THEN** the system transitions the loan to rejected status and retains the request in loan history
+
+#### Scenario: Alert when 60-day review window approaches or is exceeded
+- **GIVEN** a loan request remains in pending-review status
+- **WHEN** 60 calendar days elapse from the submission timestamp without an approval or rejection decision
+- **THEN** the system flags the request as overdue for review and notifies the registrar's office
 
 ### Requirement: Maximum loan duration
 The system SHALL enforce a maximum initial loan duration of 6 months between the departure or opening period and the scheduled return date.
@@ -54,6 +59,21 @@ The system SHALL allow an active loan to be extended at most once, for up to 3 m
 - **WHEN** a user submits another extension request for the same loan
 - **THEN** the system rejects the request and states that only one extension per loan is permitted
 
+#### Scenario: Reject extension exceeding three months
+- **GIVEN** an active loan has not been extended yet
+- **WHEN** a user submits an extension request extending the return date by more than 3 months
+- **THEN** the system rejects the request and states that an extension cannot exceed 3 months
+
+#### Scenario: Reject late extension request
+- **GIVEN** an active loan has fewer than 30 days remaining before its scheduled return date
+- **WHEN** a user submits an extension request
+- **THEN** the system rejects the request and states that extensions must be requested at least 30 days before the return date
+
+#### Scenario: Committee denies an extension request
+- **GIVEN** a valid first extension request is pending committee decision
+- **WHEN** committee denial is recorded
+- **THEN** the system preserves the original return date and records the denial in the loan history
+
 ### Requirement: Complete chronological loan history
 The system SHALL maintain an immutable chronological history of every loan, including requests, status changes, approvals, extensions, and returns.
 
@@ -71,3 +91,7 @@ The system SHALL link loan requests to museum email correspondence and synchroni
 #### Scenario: Link loan request with email thread
 - **WHEN** a registrar associates an incoming borrower email with a loan request
 - **THEN** the system stores the reference so users can open the linked correspondence from the loan record
+
+#### Scenario: Handle calendar synchronization failure
+- **WHEN** the external calendar service is unavailable during a loan deadline update
+- **THEN** the system saves the loan change locally, marks the calendar sync as pending, and warns the user

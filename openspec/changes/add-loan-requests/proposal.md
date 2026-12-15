@@ -28,3 +28,4 @@ The registrar's office currently tracks loan requests, dates, and extensions man
 - References artworks managed by `artwork-catalog`.
 - Integrates with museum email and calendar systems.
 - Used by registrar staff, the director, curators (history viewing), and the committee (extension decisions); indirectly affects borrowing museums.
+- Open items from Session 1 to confirm in Session 2: minimum advance notice (30 vs. 90 days given the 60-day review period), exact approval split between head of registrar's office and director, whether extensions require 30-day advance notice or may be requested after the return date, and whether travelling exhibitions may exceed the 6-month duration cap.
