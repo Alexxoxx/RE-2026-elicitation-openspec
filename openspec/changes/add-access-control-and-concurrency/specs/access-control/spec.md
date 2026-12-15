@@ -30,6 +30,10 @@ The system SHALL authenticate each internal user with an assigned museum role (`
 - **WHEN** an unauthenticated requester attempts to view or modify any loan or artwork record
 - **THEN** the system denies access and requires authentication
 
+#### Scenario: External stakeholders do not hold internal system accounts
+- **WHEN** an administrator attempts to assign a system account to an external stakeholder category (borrower, shipping company, insurer, or visitor)
+- **THEN** the system restricts account creation to the four internal museum roles (`registrar`, `curator`, `conservator`, `director`)
+
 ### Requirement: Auditable director permission override
 The system SHALL allow a user with the `director` role to override standard permission restrictions on restricted actions and MUST record every override in an immutable audit trail.
 
@@ -37,6 +41,11 @@ The system SHALL allow a user with the `director` role to override standard perm
 - **GIVEN** a user is signed in with the `director` role
 - **WHEN** the director overrides a standard permission restriction and provides a reason
 - **THEN** the system permits the action and records the director's identity, timestamp, affected record, and reason in the audit trail
+
+#### Scenario: Reject director override without a reason
+- **GIVEN** a user is signed in with the `director` role
+- **WHEN** the director attempts to override a permission restriction without providing a written reason
+- **THEN** the system rejects the override and prompts for a justification reason
 
 #### Scenario: Non-director attempts a permission override
 - **GIVEN** a user is signed in with a role other than `director`

@@ -24,3 +24,4 @@ Paper files and local spreadsheets prevent multiple museum staff from working on
 
 - Cross-cutting security and concurrency layer governing `artwork-catalog`, `loan-requests`, `loan-insurance`, and `conservation-and-transport`.
 - Directly affects all 9 museum users (3 registrar's office staff, 4 curators, 1 conservator, 1 director).
+- Open item from Session 1 to confirm in Session 2: exact scope of permissions shared across roles versus restricted to specific roles, and the exact list of actions subject to director override.
