@@ -14,8 +14,8 @@ The system SHALL record the insured value declared by the borrowing museum for e
 - **THEN** the system stores that amount as the loan's insured value
 
 #### Scenario: Reject invalid insured value
-- **WHEN** a user attempts to save an insured value that is negative or non-numeric
-- **THEN** the system rejects the entry and prompts for a valid monetary amount in euros
+- **WHEN** a user attempts to save an insured value that is zero, negative, or non-numeric
+- **THEN** the system rejects the entry and prompts for a valid positive monetary amount in euros
 
 ### Requirement: Low-value insurance exemption threshold
 The system SHALL mark artworks valued strictly below €10,000 as exempt from mandatory insurance and SHALL require insurance for artworks valued at €10,000 or more.
@@ -39,6 +39,11 @@ The system SHALL require every insured loan's policy dates to cover the artwork 
 - **WHEN** an insurance policy starts after gallery departure or expires before the artwork returns to the museum wall
 - **THEN** the system flags a coverage gap and blocks marking insurance as compliant
 
+#### Scenario: Re-validate coverage when a loan is extended
+- **GIVEN** an insured loan is approved for an extension with a new return date
+- **WHEN** the existing policy end date precedes the new return date
+- **THEN** the system marks insurance coverage as needing renewal and notifies the registrar's office
+
 ### Requirement: Insurance certificate deadline and beneficiary verification
 The system SHALL track submission of the borrower's insurance certificate within 7 calendar days after artwork arrival and MUST verify that the lending museum is named as beneficiary.
 
@@ -51,9 +56,18 @@ The system SHALL track submission of the borrower's insurance certificate within
 - **WHEN** a registrar attempts to validate an insurance certificate that does not name the lending museum as beneficiary
 - **THEN** the system rejects validation and flags the missing beneficiary requirement
 
+#### Scenario: Alert when insurance certificate is overdue
+- **GIVEN** an insured artwork arrived at the borrowing museum and no valid certificate has been recorded
+- **WHEN** 7 calendar days elapse after the arrival date
+- **THEN** the system flags the insurance certificate as overdue and alerts the registrar's office
+
 ### Requirement: Accounting system integration
 The system SHALL synchronize loan insurance valuation and financial reference records with the museum's existing accounting system.
 
 #### Scenario: Synchronize loan financial reference to accounting
 - **WHEN** an insured loan is approved or updated with a new insured value or extension
 - **THEN** the system transmits the updated loan reference and valuation data to the accounting system
+
+#### Scenario: Handle accounting system unavailability
+- **WHEN** the accounting system cannot be reached during synchronization
+- **THEN** the system preserves the insurance record locally, queues the update for retry, and notifies the registrar's office

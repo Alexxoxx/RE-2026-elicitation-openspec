@@ -27,3 +27,4 @@ Minimizing insurance mistakes is one of Elena's primary goals and success criter
 - Links to loans defined in `loan-requests` and artworks in `artwork-catalog`.
 - Integrates with the existing museum accounting system.
 - Used by registrar staff and indirectly involves borrowers and insurers.
+- Open item from Session 1 to confirm in Session 2: verify the interaction between the `<€10,000` uninsured-travel exemption and nail-to-nail coverage (flagged by the interview assistant).
