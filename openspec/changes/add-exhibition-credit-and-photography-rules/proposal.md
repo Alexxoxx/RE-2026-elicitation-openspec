@@ -23,3 +23,4 @@ In Interview 2, Elena stated two institutional exhibition obligations that were 
 
 - Updates `openspec/specs/loan-requests/spec.md`.
 - Used by registrar staff and curators reviewing exhibition obligations for active loans.
+- Explicitly records the granting party and usage scope on photography permissions so both borrower-side and lending-museum photography authorizations are auditable.
