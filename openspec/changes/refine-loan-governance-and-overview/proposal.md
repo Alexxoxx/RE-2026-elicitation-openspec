@@ -25,4 +25,4 @@ During Interview 2, Elena clarified four critical governance and daily-operation
 
 - Updates `openspec/specs/loan-requests/spec.md`.
 - Late-return fees link with financial tracking in `loan-insurance` / the museum accounting system.
-- Directly improves day-to-day loan visibility for the registrar's office and resolves approval-authority ambiguity from Session 1.
+- Directly improves day-to-day loan visibility for the registrar's office and resolves Session 1 ambiguities on approval authority (head of registrar's office) and extension notice (confirmed at ≥30 days before return date).

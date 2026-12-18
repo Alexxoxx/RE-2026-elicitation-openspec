@@ -19,10 +19,10 @@ The system SHALL charge a late-return fee of €100 for each calendar day an art
 #### Scenario: Calculate late fee for overdue return
 - **GIVEN** an active loan has a scheduled return date that has passed without an approved extension
 - **WHEN** the artwork is returned 4 calendar days after the scheduled return date
-- **THEN** the system records a late-return fee of €400 on the loan record
+- **THEN** the system records a late-return fee of €400 on the loan record and reports the fee to the accounting system
 
 #### Scenario: No fee for on-time return
-- **WHEN** an artwork is returned on or before its scheduled return date
+- **WHEN** an artwork is returned on or before its effective scheduled return date (including any committee-approved extension)
 - **THEN** the system records a late-return fee of €0
 
 ### Requirement: Loan overview list
@@ -30,7 +30,12 @@ The system SHALL display an overview list of all loans showing at least the borr
 
 #### Scenario: View overview list of all loans
 - **WHEN** an authenticated museum user opens the loan overview list
-- **THEN** the system displays every loan with its borrower name, artwork title, and scheduled return date
+- **THEN** the system displays every loan with its borrower name, artwork title, and effective scheduled return date
+
+#### Scenario: Display empty overview state
+- **GIVEN** no loans are currently recorded in the system
+- **WHEN** an authenticated museum user opens the loan overview list
+- **THEN** the system displays an empty-state message indicating there are no recorded loans
 
 ## MODIFIED Requirements
 
@@ -41,6 +46,11 @@ The system SHALL track a 60-day review period for each loan request and SHALL re
 - **GIVEN** a loan request is in pending-review status
 - **WHEN** the head of the registrar's office records an approval decision
 - **THEN** the system transitions the loan to approved status and logs the approver and timestamp
+
+#### Scenario: Block approval by unauthorized user
+- **GIVEN** a loan request is in pending-review status
+- **WHEN** a user other than the head of the registrar's office attempts to approve the loan without an audited director override
+- **THEN** the system rejects the approval and states that approval requires the head of the registrar's office
 
 #### Scenario: Reject a reviewed loan request
 - **GIVEN** a loan request is in pending-review status
