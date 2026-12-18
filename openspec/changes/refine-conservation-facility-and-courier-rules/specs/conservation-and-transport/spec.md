@@ -14,17 +14,22 @@ The system SHALL record the arrival condition report written by the borrowing in
 - **WHEN** a user attempts to submit a borrower arrival condition report without attaching any photographs
 - **THEN** the system rejects the submission and states that photographs are required on arrival condition reports
 
+#### Scenario: View arrival condition report alongside pre-departure and return reports
+- **GIVEN** a loan has a stored pre-departure report and a stored borrower arrival condition report with photographs
+- **WHEN** the conservator or a curator opens the loan's condition history
+- **THEN** the system displays the pre-departure report, the borrower arrival report with its photographs, and any return inspection in chronological order
+
 ## MODIFIED Requirements
 
 ### Requirement: Borrowing gallery climate verification
 The system SHALL require a facility report from the borrowing institution before lending demonstrating both room climate control (temperature and humidity within required ranges) and room security, and MUST verify compliance before dispatch.
 
 #### Scenario: Approve compliant gallery conditions
-- **WHEN** a submitted facility report shows borrowing gallery temperature and humidity within required ranges and satisfactory room security
+- **WHEN** a submitted facility report shows borrowing gallery temperature and humidity within required ranges and confirms all items on the museum's room security checklist
 - **THEN** the system marks gallery facility verification as passed
 
 #### Scenario: Block lending for out-of-range gallery conditions
-- **WHEN** a facility report shows borrowing gallery temperature or humidity outside the required museum ranges or inadequate room security
+- **WHEN** a facility report shows borrowing gallery temperature or humidity outside the required museum ranges or fails any item on the museum's room security checklist
 - **THEN** the system marks gallery facility verification as failed and prevents marking the loan ready for dispatch
 
 #### Scenario: Block lending without a facility report

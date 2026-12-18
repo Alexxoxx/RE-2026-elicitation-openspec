@@ -25,3 +25,4 @@ In Interview 2, Elena refined three conservation and transport rules that were i
 - Updates `openspec/specs/conservation-and-transport/spec.md`.
 - Uses the insured valuation recorded in `loan-insurance` to evaluate both the €100,000 courier threshold and the €200,000 custom climate-controlled crating threshold.
 - Directly affects the conservator, registrar staff, curators (viewing condition reports), and couriers.
+- Notes the Interview 2 assistant warning that requiring a new facility report per small loan could cause delays; mitigated architecturally by allowing reuse of a current institutional facility report.
